@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">ArenaX24</string>
+    <string name="tagline">PLAY. COMPETE. DOMINATE.</string>
+    <string name="sign_in_with_google">Continue with Google</string>
+    <string name="login_with_email">Login with Email</string>
+    <string name="create_new_account">Create New Account</string>
+    <string name="continue_as_guest">Continue as Guest</string>
+    <string name="demo_badge">DEMO</string>
+    <string name="auth_subtitle">Compete in verified Free Fire tournaments, climb live leaderboards, and earn non-monetary virtual coins.</string>
+    <string name="non_monetary_notice">Virtual coins have zero monetary value. Free entry only — no deposits, transfers, or cash withdrawals.</string>
+    <string name="nav_earn">Earn</string>
+    <string name="nav_ranking">Ranking</string>
+    <string name="nav_play">Play</string>
+    <string name="nav_wallet">Wallet</string>
+    <string name="nav_account">Account</string>
+    <string name="admin_portal_title">ArenaX24 Command Center</string>
+</resources>

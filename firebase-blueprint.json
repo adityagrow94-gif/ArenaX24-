@@ -1,0 +1,352 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "ArenaX24 player profile and verified competitive stats.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID." },
+        "fullName": { "type": "string", "description": "Player display name." },
+        "email": { "type": "string", "description": "Player Google account email." },
+        "photoUrl": { "type": "string", "description": "Profile avatar URL." },
+        "freeFireUid": { "type": "string", "description": "Player Free Fire UID." },
+        "inGameName": { "type": "string", "description": "Player Free Fire IGN." },
+        "accountStatus": { "type": "string", "enum": ["ACTIVE", "SUSPENDED"] },
+        "totalMatches": { "type": "integer" },
+        "totalKills": { "type": "integer" },
+        "totalPoints": { "type": "integer" },
+        "currentRank": { "type": "integer" },
+        "referralCode": { "type": "string" },
+        "referredBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": [
+        "userId", "fullName", "email", "freeFireUid", "inGameName",
+        "accountStatus", "totalMatches", "totalKills", "totalPoints",
+        "currentRank", "referralCode", "createdAt", "updatedAt"
+      ]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Server-controlled admin authorization record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "roleTitle": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "roleTitle", "createdAt"]
+    },
+    "Tournament": {
+      "title": "Tournament",
+      "description": "Esports tournament listing across Free Fire categories.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "matchCode": { "type": "string" },
+        "category": {
+          "type": "string",
+          "enum": [
+            "FULL_MAP_SOLO",
+            "LONE_WOLF_1V1",
+            "LONE_WOLF_2V2",
+            "CLASH_SQUAD_1V1",
+            "CLASH_SQUAD_2V2",
+            "FREE_MATCH",
+            "NIGHT_MODE"
+          ]
+        },
+        "gameMode": { "type": "string" },
+        "mapName": { "type": "string" },
+        "matchType": { "type": "string" },
+        "bannerKey": { "type": "string" },
+        "scheduledDate": { "type": "string" },
+        "scheduledTime": { "type": "string" },
+        "scheduledTimestamp": { "type": "string", "format": "date-time" },
+        "registeredCount": { "type": "integer" },
+        "maxCapacity": { "type": "integer" },
+        "entryType": { "type": "string", "enum": ["FREE"] },
+        "rewardCoins": { "type": "integer" },
+        "rules": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["UPCOMING", "REGISTRATION_OPEN", "FULL", "ONGOING", "COMPLETED", "CANCELLED"]
+        },
+        "roomReleased": { "type": "boolean" },
+        "roomReleaseAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title", "matchCode", "category", "gameMode", "mapName", "matchType",
+        "bannerKey", "scheduledDate", "scheduledTime", "scheduledTimestamp",
+        "registeredCount", "maxCapacity", "entryType", "rewardCoins", "rules",
+        "status", "roomReleased", "createdBy", "createdAt", "updatedAt"
+      ]
+    },
+    "RosterEntry": {
+      "title": "RosterEntry",
+      "description": "Public non-PII match lobby roster entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "tournamentId": { "type": "string" },
+        "inGameName": { "type": "string" },
+        "freeFireUid": { "type": "string" },
+        "slotNumber": { "type": "integer" },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "tournamentId", "inGameName", "freeFireUid", "slotNumber", "joinedAt"]
+    },
+    "Registration": {
+      "title": "Registration",
+      "description": "Player tournament registration record.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string" },
+        "tournamentTitle": { "type": "string" },
+        "userId": { "type": "string" },
+        "playerName": { "type": "string" },
+        "inGameName": { "type": "string" },
+        "freeFireUid": { "type": "string" },
+        "status": { "type": "string", "enum": ["APPROVED", "PENDING", "REJECTED", "CANCELLED"] },
+        "registeredAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "tournamentId", "tournamentTitle", "userId", "playerName",
+        "inGameName", "freeFireUid", "status", "registeredAt", "updatedAt"
+      ]
+    },
+    "MatchRoom": {
+      "title": "MatchRoom",
+      "description": "Private room ID and password gated to approved registered players after release.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string" },
+        "roomId": { "type": "string" },
+        "roomPassword": { "type": "string" },
+        "credentialReleaseAt": { "type": "string", "format": "date-time" },
+        "released": { "type": "boolean" },
+        "notes": { "type": "string" },
+        "updatedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "tournamentId", "roomId", "roomPassword", "credentialReleaseAt",
+        "released", "updatedBy", "createdAt", "updatedAt"
+      ]
+    },
+    "MatchResult": {
+      "title": "MatchResult",
+      "description": "Admin-verified tournament match result for a player.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string" },
+        "tournamentTitle": { "type": "string" },
+        "userId": { "type": "string" },
+        "inGameName": { "type": "string" },
+        "placement": { "type": "integer" },
+        "kills": { "type": "integer" },
+        "pointsAwarded": { "type": "integer" },
+        "coinsAwarded": { "type": "integer" },
+        "verified": { "type": "boolean" },
+        "approvedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "tournamentId", "tournamentTitle", "userId", "inGameName",
+        "placement", "kills", "pointsAwarded", "coinsAwarded",
+        "verified", "approvedBy", "createdAt", "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public competitive ranking aggregated from verified match results.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "inGameName": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "matchesPlayed": { "type": "integer" },
+        "totalKills": { "type": "integer" },
+        "totalPoints": { "type": "integer" },
+        "dailyPoints": { "type": "integer" },
+        "weeklyPoints": { "type": "integer" },
+        "monthlyPoints": { "type": "integer" },
+        "rank": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "inGameName", "matchesPlayed", "totalKills",
+        "totalPoints", "dailyPoints", "weeklyPoints", "monthlyPoints",
+        "rank", "updatedAt"
+      ]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Platform-wide esports announcement.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "category": { "type": "string", "enum": ["TOURNAMENT", "SYSTEM", "REWARD", "URGENT"] },
+        "pinned": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "category", "pinned", "createdBy", "createdAt", "updatedAt"]
+    },
+    "VirtualWallet": {
+      "title": "VirtualWallet",
+      "description": "Non-monetary virtual coin wallet for a player.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "balance": { "type": "integer" },
+        "totalEarned": { "type": "integer" },
+        "dailyStreak": { "type": "integer" },
+        "lastDailyRewardAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "balance", "totalEarned", "dailyStreak", "createdAt", "updatedAt"]
+    },
+    "CoinTransaction": {
+      "title": "CoinTransaction",
+      "description": "Immutable virtual coin ledger entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "txType": {
+          "type": "string",
+          "enum": ["DAILY_LOGIN", "PARTICIPATION", "ACHIEVEMENT", "ADMIN_AWARD", "TOURNAMENT_BONUS"]
+        },
+        "amount": { "type": "integer" },
+        "description": { "type": "string" },
+        "referenceId": { "type": "string" },
+        "awardedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "txType", "amount", "description", "awardedBy", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Player customer support ticket and admin response.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "playerName": { "type": "string" },
+        "category": {
+          "type": "string",
+          "enum": ["TOURNAMENT", "ROOM_CREDENTIALS", "COINS_REWARDS", "ACCOUNT", "BUG_REPORT", "OTHER"]
+        },
+        "subject": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "IN_PROGRESS", "RESOLVED", "CLOSED"] },
+        "adminReply": { "type": "string" },
+        "repliedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "playerName", "category", "subject", "message", "status", "createdAt", "updatedAt"]
+    },
+    "AdminLog": {
+      "title": "AdminLog",
+      "description": "Immutable audit log of administrative actions.",
+      "type": "object",
+      "properties": {
+        "adminUid": { "type": "string" },
+        "adminEmail": { "type": "string" },
+        "action": { "type": "string" },
+        "targetCollection": { "type": "string" },
+        "targetId": { "type": "string" },
+        "summary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminUid", "adminEmail", "action", "targetCollection", "targetId", "summary", "createdAt"]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "User-scoped match and reward notification item.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "type": {
+          "type": "string",
+          "enum": ["TOURNAMENT_PUBLISHED", "REGISTRATION_CONFIRMED", "MATCH_STARTING", "ROOM_RELEASED", "RESULT_PUBLISHED", "ANNOUNCEMENT"]
+        },
+        "referenceId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "body", "type", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Player profiles containing PII; owner and admin readable."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "Per-user notifications."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Authorized admin accounts."
+    },
+    "/tournaments/{tournamentId}": {
+      "schema": { "$ref": "#/entities/Tournament" },
+      "description": "Tournament listings across all 7 categories."
+    },
+    "/tournaments/{tournamentId}/roster/{userId}": {
+      "schema": { "$ref": "#/entities/RosterEntry" },
+      "description": "Non-PII lobby roster entries for a tournament."
+    },
+    "/registrations/{registrationId}": {
+      "schema": { "$ref": "#/entities/Registration" },
+      "description": "Player tournament registrations keyed by {tournamentId}_{userId}."
+    },
+    "/matches/{tournamentId}": {
+      "schema": { "$ref": "#/entities/MatchRoom" },
+      "description": "Private room ID and password gated to approved registered players and admins."
+    },
+    "/results/{resultId}": {
+      "schema": { "$ref": "#/entities/MatchResult" },
+      "description": "Verified match results."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Competitive leaderboard entries."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Platform announcements."
+    },
+    "/virtual_wallets/{userId}": {
+      "schema": { "$ref": "#/entities/VirtualWallet" },
+      "description": "Non-monetary virtual coin balances."
+    },
+    "/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/CoinTransaction" },
+      "description": "Immutable virtual coin transactions."
+    },
+    "/support_tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Customer support tickets."
+    },
+    "/admin_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminLog" },
+      "description": "Immutable administrative audit logs."
+    }
+  }
+}

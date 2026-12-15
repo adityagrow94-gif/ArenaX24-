@@ -1,0 +1,6 @@
+{
+  "name": "ArenaX24",
+  "description": "Esports tournament management platform with player dashboard, live leaderboard, non-monetary virtual coins, match rooms, and admin controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
